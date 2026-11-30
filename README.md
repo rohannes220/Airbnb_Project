@@ -58,6 +58,12 @@ The `make install` target validates the Python version before installing depende
 
 See [data/README.md](data/README.md) (the data card) for the snapshots, files and checksums.
 
+### Data audit
+
+After `make data`, run `make audit` to verify the frozen files, reload the June build snapshot
+into `data/derived/airbnb.db`, validate the SQLite tables, and print quality counts for the
+June and September listings and reviews. Run `python -m pytest` for the audit regression tests.
+
 ## Data attribution
 
 Data from [Inside Airbnb](https://insideairbnb.com), Boston snapshots of 2026-06-15 and 2026-09-19,

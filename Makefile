@@ -6,6 +6,7 @@
 #   make verify     check every file in data/raw/ against MANIFEST.sha256
 #   make manifest   (re)write MANIFEST.sha256 from the files currently in data/raw/
 #   make counts     print actual row counts for the downloaded files
+#   make audit      verify snapshots, rebuild SQLite and audit data
 #
 # Snapshots (Inside Airbnb, Boston):
 #   build = 2026-06-15  (develop the analysis)
@@ -42,10 +43,10 @@ RELEASE_BASE_URL ?= https://github.com/$(RELEASE_REPO)/releases/download/$(RELEA
 SHA256 := $(shell command -v sha256sum >/dev/null 2>&1 && echo sha256sum || echo "shasum -a 256")
 CURL   := curl --fail --location --silent --show-error --retry 3 --connect-timeout 20
 
-.PHONY: help check-python install data fetch verify manifest counts clean-data
+.PHONY: help check-python install data fetch verify manifest counts audit clean-data
 
 help:
-	@sed -n '3,8p' Makefile | sed 's/^# //'
+	@sed -n '3,9p' Makefile | sed 's/^# //'
 
 check-python:
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info[:2] == (3, 13) else "ERROR: Python 3.13.x is required; found " + sys.version.split()[0])'
@@ -111,6 +112,11 @@ manifest:
 counts:
 	@$(PYTHON) -c 'import sys, json, pandas as pd; [print(p + ": " + format(len(json.load(open(p))["features"]) if p.endswith(".geojson") else len(pd.read_csv(p, low_memory=False)), ",") + " rows") for p in sys.argv[1:]]' \
 	  $(foreach s,$(SNAPSHOTS),$(foreach f,$(FILES),$(RAW_DIR)/$(s)/$(f)))
+
+audit: verify
+	$(PYTHON) -m src.load
+	$(PYTHON) -m src.validate
+	$(PYTHON) -m src.quality
 
 clean-data:
 	rm -rf $(addprefix $(RAW_DIR)/,$(SNAPSHOTS)) $(RAW_DIR)/*/*.part
