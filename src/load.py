@@ -2,10 +2,13 @@
 import csv
 import gzip
 import sqlite3
+from collections import Counter
+from contextlib import closing
 from pathlib import Path
 
 DB_PATH = Path("data/derived/airbnb.db")
 DATA_PATH = Path("data/raw/build")
+SCHEMA_PATH = Path("sql/schema.sql")
 
 
 def read_csv(filename):
@@ -26,16 +29,23 @@ def parse_number(value, number_type):
 
 
 def load_data():
-    connection = sqlite3.connect(DB_PATH)
-    connection.execute("PRAGMA foreign_keys = ON")
+    with closing(sqlite3.connect(DB_PATH)) as connection:
+        connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+        with connection:
+            load_tables(connection)
+
+
+def load_tables(connection):
 
     counts = {"hosts": 0, "listings": 0, "reviews": 0}
-    rejected = {"listings": 0, "reviews": 0}
+    rejected_listings = 0
+    rejected_reviews = Counter()
 
     for table in ("reviews", "listings", "hosts"):
         connection.execute(f"DELETE FROM {table}")
 
     for row in read_csv("listings.csv.gz"):
+        connection.execute("SAVEPOINT listing_row")
         try:
             host_id = int(row["host_id"])
             listing_id = int(row["id"])
@@ -51,8 +61,6 @@ def load_data():
                 parse_number(row["review_scores_rating"], float),
                 parse_number(row["number_of_reviews"], int),
             )
-
-            connection.execute("SAVEPOINT listing_row")
 
             connection.execute(
                 """INSERT OR IGNORE INTO hosts
@@ -77,14 +85,14 @@ def load_data():
                 listing_values,
             )
 
-            connection.execute("RELEASE SAVEPOINT listing_row")
             counts["listings"] += 1
 
         except (ValueError, TypeError, sqlite3.IntegrityError) as error:
-            connection.execute("ROLLBACK TO SAVEPOINT listing_row") if connection.in_transaction else None
-            connection.execute("RELEASE SAVEPOINT listing_row") if connection.in_transaction else None
-            rejected["listings"] += 1
+            connection.execute("ROLLBACK TO SAVEPOINT listing_row")
+            rejected_listings += 1
             print(f"Rejected listing {row.get('id')}: {error}")
+        finally:
+            connection.execute("RELEASE SAVEPOINT listing_row")
 
     counts["hosts"] = connection.execute(
         "SELECT COUNT(*) FROM hosts"
@@ -108,14 +116,13 @@ def load_data():
             counts["reviews"] += 1
 
         except (ValueError, TypeError, sqlite3.IntegrityError) as error:
-            rejected["reviews"] += 1
-
-    connection.commit()
-    connection.close()
+            rejected_reviews[str(error)] += 1
 
     print("\nData loading complete!")
     print("Inserted:", counts)
-    print("Rejected:", rejected)
+    print("Rejected:", {"listings": rejected_listings, "reviews": rejected_reviews.total()})
+    for reason, count in sorted(rejected_reviews.items()):
+        print(f"  Reviews rejected ({count}): {reason}")
 
 
 if __name__ == "__main__":
