@@ -43,8 +43,7 @@ def build_listings(snapshot):
     return listings, report
 
 
-# Runs only when you type `python -m src.prepare`, not when another file imports build_listings.
-# Prints the missingness report for the June and September snapshots, one count per line.
+
 if __name__ == "__main__":
     for snapshot in SNAPSHOTS:
         print(f"== {snapshot} ==")
