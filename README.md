@@ -64,6 +64,14 @@ After `make data`, run `make audit` to verify the frozen files, reload the June 
 into `data/derived/airbnb.db`, validate the SQLite tables, and print quality counts for the
 June and September listings and reviews. Run `python -m pytest` for the audit regression tests.
 
+### Review rating baseline
+
+With the frozen snapshots in place, run `make verify` and then
+`python -m src.baseline`. The pipeline pools usable comments by listing,
+fits TF-IDF and class-weighted logistic regression on June, and evaluates
+on listings first seen in September. It also reports a majority-class
+reference. The positive class is an overall rating below 4.5 out of 5.
+
 ## Data attribution
 
 Data from [Inside Airbnb](https://insideairbnb.com), Boston snapshots of 2026-06-15 and 2026-09-19,
