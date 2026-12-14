@@ -186,9 +186,10 @@ The two snapshots look very similar: the median rating is 4.85 in both, the low-
 listings rated in both snapshots, only 62 (1.9%) switched between low and high.
 
 The baseline tests on listings that first appear in September. There are only 408 such
-listings, 276 of them rated, and 15.2% of those are low-rated, which means about 42 positive
-cases. The test set is small, so results will vary a lot and should come with confidence
-intervals.
+listings, 276 of them rated, and 15.2% of those are low-rated (about 42). After dropping the 23
+rated listings without usable review text, 253 remain and 36 of them are low-rated, so the test
+set has 36 positive cases (see reports/baseline.md). The test set is small, so results will
+vary a lot and should come with confidence intervals.
 
 ## Takeaways
 
@@ -205,7 +206,7 @@ intervals.
 5. **Host leakage is the biggest risk.** Ten hosts account for 37% of low-rated listings, and some
    of the strongest "low" words are host or company names. Evaluate with a host-grouped split
    and consider removing host names from the text.
-6. **The September test set of new listings is small** (about 42 low-rated listings), so report
-   uncertainty along with the scores.
+6. **The September test set of new listings is small** (36 low-rated listings once those without
+   usable review text are dropped), so report uncertainty along with the scores.
 7. **The findings apply only to reviewed listings.** The 901 unrated listings have no reviews at
    all and look different (newer, fewer superhosts, more missing prices).
