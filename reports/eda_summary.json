@@ -1,0 +1,528 @@
+{
+  "listings": 4378,
+  "rated_listings": 3477,
+  "unrated_listings": 901,
+  "rating_median": 4.85,
+  "rating_mean": 4.747230371009492,
+  "share_rating_5": 0.23180903077365544,
+  "share_at_least_4_8": 0.5944779982743744,
+  "low_listings": 431,
+  "low_share": 0.12395743457003164,
+  "cutoffs": [
+    {
+      "cutoff": 4.0,
+      "june_low": 81,
+      "june_share": 0.023295944779982744,
+      "september_low": 80,
+      "september_share": 0.022352612461581448
+    },
+    {
+      "cutoff": 4.5,
+      "june_low": 431,
+      "june_share": 0.12395743457003164,
+      "september_low": 432,
+      "september_share": 0.12070410729253982
+    },
+    {
+      "cutoff": 4.7,
+      "june_low": 940,
+      "june_share": 0.270348001150417,
+      "september_low": 958,
+      "september_share": 0.2676725342274378
+    }
+  ],
+  "reviews_kept": 252178,
+  "reviews_per_listing_median": 28.0,
+  "reviews_per_listing_max": 996,
+  "words_per_review_median": 29.0,
+  "low_reviews_median": 10.0,
+  "low_words_median": 28.0,
+  "low_share_under_5_reviews": 0.32790697674418606,
+  "high_reviews_median": 33.0,
+  "high_words_median": 28.0,
+  "high_share_under_5_reviews": 0.19664584018414996,
+  "low_share_by_review_count": {
+    "1-4": 0.19079837618403248,
+    "5-19": 0.18026315789473685,
+    "20-99": 0.10347826086956521,
+    "100+": 0.040145985401459854
+  },
+  "listings_by_review_count": {
+    "1-4": 739,
+    "5-19": 760,
+    "20-99": 1150,
+    "100+": 822
+  },
+  "distinctive_low": [
+    {
+      "word": "wallpaper",
+      "low_pct": 0.05324074074074074,
+      "high_pct": 0.004600722970752547
+    },
+    {
+      "word": "global",
+      "low_pct": 0.046296296296296294,
+      "high_pct": 0.0052579691094314825
+    },
+    {
+      "word": "temple",
+      "low_pct": 0.041666666666666664,
+      "high_pct": 0.00558659217877095
+    },
+    {
+      "word": "thatch",
+      "low_pct": 0.05787037037037037,
+      "high_pct": 0.009201445941505093
+    },
+    {
+      "word": "lance",
+      "low_pct": 0.032407407407407406,
+      "high_pct": 0.00558659217877095
+    },
+    {
+      "word": "disrepair",
+      "low_pct": 0.034722222222222224,
+      "high_pct": 0.006243838317449885
+    },
+    {
+      "word": "compartido",
+      "low_pct": 0.034722222222222224,
+      "high_pct": 0.006243838317449885
+    },
+    {
+      "word": "arlington",
+      "low_pct": 0.037037037037037035,
+      "high_pct": 0.007558330594807755
+    },
+    {
+      "word": "duct",
+      "low_pct": 0.023148148148148147,
+      "high_pct": 0.00558659217877095
+    },
+    {
+      "word": "ventana",
+      "low_pct": 0.023148148148148147,
+      "high_pct": 0.00558659217877095
+    },
+    {
+      "word": "limpias",
+      "low_pct": 0.023148148148148147,
+      "high_pct": 0.00558659217877095
+    },
+    {
+      "word": "disgusting",
+      "low_pct": 0.07407407407407407,
+      "high_pct": 0.01807426881367072
+    },
+    {
+      "word": "peeling",
+      "low_pct": 0.06944444444444445,
+      "high_pct": 0.017417022674991785
+    },
+    {
+      "word": "traps",
+      "low_pct": 0.03009259259259259,
+      "high_pct": 0.007886953664147224
+    },
+    {
+      "word": "dripping",
+      "low_pct": 0.027777777777777776,
+      "high_pct": 0.007558330594807755
+    }
+  ],
+  "distinctive_high": [
+    {
+      "word": "celebrate",
+      "low_pct": 0.0023148148148148147,
+      "high_pct": 0.04732172198488334
+    },
+    {
+      "word": "memories",
+      "low_pct": 0.0023148148148148147,
+      "high_pct": 0.04403549129148866
+    },
+    {
+      "word": "mission",
+      "low_pct": 0.0023148148148148147,
+      "high_pct": 0.043378245152809726
+    },
+    {
+      "word": "superhost",
+      "low_pct": 0.0023148148148148147,
+      "high_pct": 0.03844889911271771
+    },
+    {
+      "word": "immaculate",
+      "low_pct": 0.011574074074074073,
+      "high_pct": 0.18501478803812027
+    },
+    {
+      "word": "serve",
+      "low_pct": 0.0023148148148148147,
+      "high_pct": 0.03286230693394676
+    },
+    {
+      "word": "teas",
+      "low_pct": 0.0023148148148148147,
+      "high_pct": 0.032205060795267824
+    },
+    {
+      "word": "toys",
+      "low_pct": 0.0023148148148148147,
+      "high_pct": 0.03187643772592836
+    },
+    {
+      "word": "goodies",
+      "low_pct": 0.0023148148148148147,
+      "high_pct": 0.031219191587249426
+    },
+    {
+      "word": "spotlessly",
+      "low_pct": 0.009259259259259259,
+      "high_pct": 0.11633256654617154
+    },
+    {
+      "word": "remarkable",
+      "low_pct": 0.0023148148148148147,
+      "high_pct": 0.027932960893854747
+    },
+    {
+      "word": "unbelievable",
+      "low_pct": 0.0023148148148148147,
+      "high_pct": 0.027604337824515282
+    },
+    {
+      "word": "respite",
+      "low_pct": 0.0023148148148148147,
+      "high_pct": 0.027604337824515282
+    },
+    {
+      "word": "blown",
+      "low_pct": 0.0023148148148148147,
+      "high_pct": 0.026618468616496877
+    },
+    {
+      "word": "memorable",
+      "low_pct": 0.009259259259259259,
+      "high_pct": 0.10417351298061124
+    }
+  ],
+  "overall_low_share": 0.12395743457003164,
+  "room_type": [
+    {
+      "room_type": "Hotel room",
+      "listings": 37,
+      "low_share": 0.3783783783783784
+    },
+    {
+      "room_type": "Private room",
+      "listings": 1044,
+      "low_share": 0.1810344827586207
+    },
+    {
+      "room_type": "Entire home/apt",
+      "listings": 2392,
+      "low_share": 0.09531772575250837
+    },
+    {
+      "room_type": "Shared room",
+      "listings": 4,
+      "low_share": 0.0
+    }
+  ],
+  "superhost": [
+    {
+      "superhost": "Not superhost",
+      "listings": 2014,
+      "low_share": 0.1871896722939424
+    },
+    {
+      "superhost": "Superhost",
+      "listings": 1450,
+      "low_share": 0.03379310344827586
+    }
+  ],
+  "neighbourhood": [
+    {
+      "neighbourhood_cleansed": "Bay Village",
+      "listings": 84,
+      "low_share": 0.4880952380952381
+    },
+    {
+      "neighbourhood_cleansed": "Chinatown",
+      "listings": 39,
+      "low_share": 0.28205128205128205
+    },
+    {
+      "neighbourhood_cleansed": "South Boston",
+      "listings": 149,
+      "low_share": 0.24161073825503357
+    },
+    {
+      "neighbourhood_cleansed": "North End",
+      "listings": 97,
+      "low_share": 0.16494845360824742
+    },
+    {
+      "neighbourhood_cleansed": "Downtown",
+      "listings": 280,
+      "low_share": 0.16428571428571428
+    },
+    {
+      "neighbourhood_cleansed": "Brighton",
+      "listings": 231,
+      "low_share": 0.13852813852813853
+    },
+    {
+      "neighbourhood_cleansed": "Dorchester",
+      "listings": 483,
+      "low_share": 0.13250517598343686
+    },
+    {
+      "neighbourhood_cleansed": "Back Bay",
+      "listings": 225,
+      "low_share": 0.11555555555555555
+    },
+    {
+      "neighbourhood_cleansed": "South End",
+      "listings": 252,
+      "low_share": 0.11507936507936507
+    },
+    {
+      "neighbourhood_cleansed": "Beacon Hill",
+      "listings": 191,
+      "low_share": 0.10471204188481675
+    },
+    {
+      "neighbourhood_cleansed": "East Boston",
+      "listings": 213,
+      "low_share": 0.10328638497652583
+    },
+    {
+      "neighbourhood_cleansed": "Roxbury",
+      "listings": 266,
+      "low_share": 0.10150375939849623
+    },
+    {
+      "neighbourhood_cleansed": "Allston",
+      "listings": 136,
+      "low_share": 0.09558823529411764
+    },
+    {
+      "neighbourhood_cleansed": "Hyde Park",
+      "listings": 67,
+      "low_share": 0.08955223880597014
+    },
+    {
+      "neighbourhood_cleansed": "Jamaica Plain",
+      "listings": 165,
+      "low_share": 0.07272727272727272
+    },
+    {
+      "neighbourhood_cleansed": "Mattapan",
+      "listings": 59,
+      "low_share": 0.06779661016949153
+    },
+    {
+      "neighbourhood_cleansed": "Fenway",
+      "listings": 173,
+      "low_share": 0.046242774566473986
+    },
+    {
+      "neighbourhood_cleansed": "Charlestown",
+      "listings": 69,
+      "low_share": 0.043478260869565216
+    },
+    {
+      "neighbourhood_cleansed": "Mission Hill",
+      "listings": 61,
+      "low_share": 0.03278688524590164
+    },
+    {
+      "neighbourhood_cleansed": "Roslindale",
+      "listings": 91,
+      "low_share": 0.02197802197802198
+    },
+    {
+      "neighbourhood_cleansed": "West Roxbury",
+      "listings": 76,
+      "low_share": 0.013157894736842105
+    }
+  ],
+  "price_band": [
+    {
+      "band": "\\$8-\\$134",
+      "listings": 616,
+      "low_share": 0.15097402597402598
+    },
+    {
+      "band": "\\$134-\\$231",
+      "listings": 615,
+      "low_share": 0.2
+    },
+    {
+      "band": "\\$231-\\$319",
+      "listings": 615,
+      "low_share": 0.14471544715447154
+    },
+    {
+      "band": "\\$319-\\$470",
+      "listings": 615,
+      "low_share": 0.056910569105691054
+    },
+    {
+      "band": "\\$470-\\$3,689",
+      "listings": 616,
+      "low_share": 0.048701298701298704
+    }
+  ],
+  "rated_missing_price": 400,
+  "price_median_low": 206.5,
+  "price_median_high": 285.33,
+  "subscore_correlation": {
+    "location": 0.45251746046314595,
+    "checkin": 0.6247009723203806,
+    "communication": 0.687583737440066,
+    "cleanliness": 0.6942230918709476,
+    "value": 0.7332329496346619,
+    "accuracy": 0.7847704709360772
+  },
+  "subscore_means": {
+    "accuracy": {
+      "low": 4.228468677494199,
+      "high": 4.858042692939245
+    },
+    "cleanliness": {
+      "low": 4.217030162412993,
+      "high": 4.838519369665135
+    },
+    "checkin": {
+      "low": 4.487563805104409,
+      "high": 4.908597701149425
+    },
+    "communication": {
+      "low": 4.391136890951276,
+      "high": 4.9129021667760995
+    },
+    "location": {
+      "low": 4.461716937354988,
+      "high": 4.808577996715928
+    },
+    "value": {
+      "low": 3.9616705336426916,
+      "high": 4.718942528735632
+    }
+  },
+  "reviews_by_year": {
+    "2009": 7,
+    "2010": 73,
+    "2011": 233,
+    "2012": 470,
+    "2013": 743,
+    "2014": 1366,
+    "2015": 3038,
+    "2016": 5449,
+    "2017": 9885,
+    "2018": 15744,
+    "2019": 18534,
+    "2020": 7433,
+    "2021": 15757,
+    "2022": 27504,
+    "2023": 33631,
+    "2024": 42377,
+    "2025": 48969,
+    "2026": 20965
+  },
+  "share_reviews_since_2024": 0.4453639889284553,
+  "share_reviews_before_2020": 0.22024918906486687,
+  "non_english_share": 0.07575204815646086,
+  "non_english_reviews": 19103,
+  "non_english_share_by_group": {
+    "High (>=4.5)": 0.07460528356294716,
+    "Low (<4.5)": 0.09588637868864525
+  },
+  "listings_mostly_non_english": 53,
+  "low_listings_top_host": 28,
+  "low_share_top_host": 0.06496519721577726,
+  "low_share_top5_hosts": 0.2482598607888631,
+  "low_share_top10_hosts": 0.3665893271461717,
+  "top_hosts": [
+    {
+      "low_listings": 28,
+      "rated_listings": 56
+    },
+    {
+      "low_listings": 23,
+      "rated_listings": 29
+    },
+    {
+      "low_listings": 21,
+      "rated_listings": 21
+    },
+    {
+      "low_listings": 18,
+      "rated_listings": 27
+    },
+    {
+      "low_listings": 17,
+      "rated_listings": 18
+    },
+    {
+      "low_listings": 16,
+      "rated_listings": 35
+    },
+    {
+      "low_listings": 12,
+      "rated_listings": 53
+    },
+    {
+      "low_listings": 8,
+      "rated_listings": 11
+    },
+    {
+      "low_listings": 8,
+      "rated_listings": 13
+    },
+    {
+      "low_listings": 7,
+      "rated_listings": 77
+    }
+  ],
+  "hosts_with_10plus_listings_share": 0.3836640782283578,
+  "missing_rating_comparison": {
+    "rated": {
+      "listings": 3477,
+      "number_of_reviews_median": 28.0,
+      "zero_reviews_share": 0.0,
+      "has_review_text_share": 0.998274374460742,
+      "price_missing_share": 0.11504170261719873,
+      "price_median": 275.67,
+      "entire_home_share": 0.6879493816508484,
+      "superhost_share": 0.41702617198734543
+    },
+    "unrated": {
+      "listings": 901,
+      "number_of_reviews_median": 0.0,
+      "zero_reviews_share": 1.0,
+      "has_review_text_share": 0.0,
+      "price_missing_share": 0.316315205327414,
+      "price_median": 294.57,
+      "entire_home_share": 0.6781354051054383,
+      "superhost_share": 0.19755826859045506
+    }
+  },
+  "september": {
+    "listings": 4368,
+    "rated": 3579,
+    "low_share": 0.12070410729253982,
+    "rating_median": 4.85,
+    "reviews_kept": 266374,
+    "words_per_review_median": 29.0,
+    "listings_in_both": 3960,
+    "new_listings": 408,
+    "new_listings_rated": 276,
+    "new_listings_low_share": 0.15217391304347827,
+    "shared_rated_both": 3182,
+    "shared_label_changed": 62
+  }
+}
