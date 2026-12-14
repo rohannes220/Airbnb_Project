@@ -1,7 +1,7 @@
 """Train on June review text and evaluate on listings first seen in September."""
 
 from collections import Counter, defaultdict
-import json
+
 
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -9,10 +9,9 @@ from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import average_precision_score, balanced_accuracy_score, recall_score
+from sklearn.metrics import average_precision_score, balanced_accuracy_score, recall_score, confusion_matrix, f1_score, precision_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-
 from .load import parse_price
 from .quality import NULL_LIKE, SNAPSHOT_DATES, TEXT_MARKERS, read_rows
 
@@ -66,10 +65,19 @@ def evaluate(model, build_features, test_features, build_labels, test_labels):
     model.fit(build_features, build_labels)
     predicted = model.predict(test_features)
     probability = model.predict_proba(test_features)[:, 1]
+    tn,fp,fn,tp = confusion_matrix(test_labels,predicted,labels=[False,True]).ravel()
     return {
         "average_precision": average_precision_score(test_labels, probability),
         "balanced_accuracy": balanced_accuracy_score(test_labels, predicted),
+        "precision": precision_score(test_labels,predicted,zero_division=0),
         "low_rating_recall": recall_score(test_labels, predicted),
+        "f1": f1_score(test_labels,predicted,zero_division=0),
+        "confusion_matrix":{
+            "true_positive": int(tp),
+            "false_negative": int(fn),
+            "false_positive": int(fp),
+            "true_negative": int(tn),
+        },
     }
 
 
@@ -103,24 +111,32 @@ def describe_cohort(raw, rows):
 def main():
     build_raw, test_raw = load_cohorts()
     build, test = map(eligible, (build_raw, test_raw))
-    results = {
-        "low_rating_threshold": LOW_RATING,
-        "cohorts": {
-            "build": describe_cohort(build_raw, build),
-            "test": describe_cohort(test_raw, test),
-        },
-        "training_price_median": build["price"].median(),
-        "models": {
-            name: evaluate(model, build, test, build["low_rating"], test["low_rating"])
-            for name, model in (
-                ("majority", DummyClassifier(strategy="most_frequent")),
-                ("review_text", review_classifier()),
-                ("review_text_and_price", review_classifier(include_price=True)),
-            )
-        },
+    cohorts = {"build": describe_cohort(build_raw, build), "test": describe_cohort(test_raw, test)}
+    models = {
+        name: evaluate(model, build, test, build["low_rating"], test["low_rating"])
+        for name, model in (
+            ("majority", DummyClassifier(strategy="most_frequent")),
+            ("review_text", review_classifier()),
+            ("review_text_and_price", review_classifier(include_price=True)),
+        )
     }
-    print(json.dumps(results, indent=2))
+    print(f"Low-rating threshold: {LOW_RATING}")
+    print(f"Training price median: ${build['price'].median():,.2f}")
 
+    print("\nCohorts (build / test)")
+    for key in cohorts["build"]:
+        print(f"  {key.replace('_', ' ')}: {cohorts['build'][key]:,} / {cohorts['test'][key]:,}")
+
+    for name, scores in models.items():
+        cm = scores["confusion_matrix"]
+        print(f"\n{name}")
+        print(f"  average precision: {scores['average_precision']:.3f}")
+        print(f"  balanced accuracy: {scores['balanced_accuracy']:.3f}")
+        print(f"  precision:         {scores['precision']:.3f}")
+        print(f"  recall:            {scores['low_rating_recall']:.3f}")
+        print(f"  F1:                {scores['f1']:.3f}")
+        print(f"  confusion matrix:  caught(true_positive) {cm['true_positive']}, missed(false_negative) {cm['false_negative']}, "
+              f"false alarms(false_positive) {cm['false_positive']}, correctly fine(true_negative) {cm['true_negative']}")
 
 if __name__ == "__main__":
     main()

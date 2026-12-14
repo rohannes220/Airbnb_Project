@@ -41,17 +41,41 @@ September. Price is the advertised listing price in each snapshot.
 
 ## Preliminary finding
 
-| Model | Average precision | Balanced accuracy | Low-rating recall |
-| --- | ---: | ---: | ---: |
-| Majority class | 0.142 | 0.500 | 0.000 |
-| Review text | 0.842 | 0.841 | 0.861 |
-| Review text and imputed price with indicator | 0.829 | 0.859 | 0.889 |
+| Model | Average precision | Balanced accuracy | Low-rating recall | Precision | F1 |
+| --- | ---: | ---: | ---: | ---: | ---:|
+| Majority class | 0.142 | 0.500 | 0.000 | 0.000 | 0.000 |
+| Review text | 0.844 | 0.838 | 0.861 | 0.437 | 0.579 |
+| Review text and imputed price with indicator | 0.831 | 0.859 | 0.889 | 0.464 | 0.610 |
 
-Review text distinguished low-rated listings in the September cohort.
-The price model recovered 32 of 36 low ratings, compared with 31 for text
-alone, while average precision fell by 0.012. This small cohort and the
-mixed metric changes leave the incremental value of price uncertain.
-Reviews can describe the same stays reflected in the snapshot rating, so
-these scores measure discrimination of observed ratings for unseen
-listings. Forecasting future ratings would require an earlier feature
-cutoff and later outcomes.
+
+## Confusion Matrices 
+
+Rows are actual class and columns are prediction class. Low means ratings rated below 4.5. 
+
+
+**Review text**
+| | Predicted low | Predicted not low |
+| --- | ---: | ---: |
+| Actually low | 31 | 5 |
+| Actually not low|  40 | 177 |
+
+**Review text and imputed price**
+| | Predicted low| Predicted not low |
+| --- | ---: | ---: |
+| Actually low | 32 | 4 |
+| Actually not low| 37 | 180 |
+
+The majority model is left out.
+
+Review text distinguished low-rated listings in the September cohort: 
+average precision rose from 0.142 for the majority class to 0.844. The review text 
+model caught 31 of 36 low-rated listings but 40 of its 71 flags were listings 
+rated 4.5 or higher because class weighting favours catching rare low ratings
+over avoiding false alarms.
+
+The price model caught 32 of 36 low ratings with three fewer false alarms, raising F1 from 
+0.579 to 0.610 while average precision fell by 0.013. This small cohort and the mixed metric 
+changes leave the incremental value of price uncertain.
+
+Because the reviews and the rating come from the same stays, this shows we
+can spot low-rated listings from their reviews, not predict future ratings.
