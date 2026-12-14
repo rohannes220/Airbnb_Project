@@ -10,13 +10,15 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, CountVectorizer
 
-from .baseline import LOW_RATING
+from .config import LOW_RATING
 from .load import parse_price
 from .quality import NULL_LIKE, RAW_DIR, SNAPSHOT_DATES, TEXT_MARKERS
 
 FIGURES = Path("reports/figures")
 SUMMARY = Path("reports/eda_summary.json")
-CUTOFFS = (4.0, 4.5, 4.7)
+CUTOFFS = sorted({4.0, 4.5, 4.7, LOW_RATING})
+LOW_LABEL = f"Low (<{LOW_RATING})"
+HIGH_LABEL = f"High (>={LOW_RATING})"
 SUBSCORES = ("accuracy", "cleanliness", "checkin", "communication", "location", "value")
 LOW_COLOR = "#c0392b"
 HIGH_COLOR = "#2c7fb8"
@@ -33,8 +35,8 @@ def load_listings(snapshot):
     rows["superhost"] = rows["host_is_superhost"].map({"t": "Superhost", "f": "Not superhost"})
     rows["group"] = np.select(
         [rows["rating"].isna(), rows["rating"] < LOW_RATING],
-        ["No rating", "Low (<4.5)"],
-        "High (>=4.5)",
+        ["No rating", LOW_LABEL],
+        HIGH_LABEL,
     )
     return rows
 
@@ -77,8 +79,8 @@ def rating_distribution(listings, summary):
     rated = listings["rating"].dropna()
     fig, ax = plt.subplots(figsize=(8, 4.5))
     bins = np.arange(1, 5.05, 0.05)
-    ax.hist(rated[rated >= LOW_RATING], bins=bins, color=HIGH_COLOR, label="High (>=4.5)")
-    ax.hist(rated[rated < LOW_RATING], bins=bins, color=LOW_COLOR, label="Low (<4.5)")
+    ax.hist(rated[rated >= LOW_RATING], bins=bins, color=HIGH_COLOR, label=HIGH_LABEL)
+    ax.hist(rated[rated < LOW_RATING], bins=bins, color=LOW_COLOR, label=LOW_LABEL)
     ax.axvline(LOW_RATING, color="black", linestyle="--", linewidth=1)
     ax.set(xlabel="Overall rating", ylabel="Listings", title="Overall rating, June 2026 listings")
     ax.legend(frameon=False)
@@ -121,7 +123,7 @@ def review_volume(listings, reviews, summary):
     rated = listings.loc[listings["rating"].notna()].set_index("id")
     joined = rated.join(per_listing, how="inner")
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
-    groups = ["Low (<4.5)", "High (>=4.5)"]
+    groups = [LOW_LABEL, HIGH_LABEL]
     colors = [LOW_COLOR, HIGH_COLOR]
     data = [np.log10(joined.loc[joined["group"] == group, "reviews"]) for group in groups]
     parts = axes[0].boxplot(data, tick_labels=groups, patch_artist=True, showfliers=False)
@@ -201,7 +203,7 @@ def low_share_bar(ax, table, title, overall):
     for y, (count, share) in enumerate(zip(table["listings"][::-1], table["low_share"][::-1] * 100)):
         ax.text(share + 0.5, y, f"n={count}", va="center", fontsize=8, color="#555555")
     ax.axvline(overall * 100, color="black", linestyle="--", linewidth=1)
-    ax.set(xlabel="% of rated listings below 4.5", title=title)
+    ax.set(xlabel=f"% of rated listings below {LOW_RATING}", title=title)
     ax.spines[["top", "right"]].set_visible(False)
 
 
@@ -387,7 +389,7 @@ def main():
     test = load_listings("test")
     build_reviews = load_reviews("build", set(build["id"]))
     test_reviews = load_reviews("test", set(test["id"]))
-    summary = {"listings": int(len(build))}
+    summary = {"low_rating_threshold": LOW_RATING, "listings": int(len(build))}
     rating_distribution(build, summary)
     cutoff_sensitivity(build, test, summary)
     review_volume(build, build_reviews, summary)

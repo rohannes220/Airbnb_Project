@@ -12,10 +12,9 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, balanced_accuracy_score, recall_score, confusion_matrix, f1_score, precision_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from .config import LOW_RATING
 from .load import parse_price
 from .quality import NULL_LIKE, SNAPSHOT_DATES, TEXT_MARKERS, read_rows
-
-LOW_RATING = 4.5
 
 
 def load_listings(snapshot):
