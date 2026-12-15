@@ -72,8 +72,29 @@ fits TF-IDF and class-weighted logistic regression on June, and evaluates
 on listings first seen in September. It also reports a majority-class
 reference and compares the text baseline with a model that adds June-median
 price imputation and a missing-price indicator. The positive class is an
-overall rating below 4.5 out of 5. See the [preliminary report](reports/baseline.md)
+overall rating strictly below 4.5 out of 5 by default. See the [preliminary report](reports/baseline.md)
 for cohort exclusions, the missingness argument, and evaluation results.
+
+### Rating sensitivity analysis
+
+Set `LOW_RATING` for each run to change which listings count as low.
+A rating equal to the cutoff stays in the high group. Choose a cutoff
+above 1 and at most 5 that leaves both classes in each eligible cohort.
+
+```bash
+for cutoff in 4.0 4.5 4.7; do
+    LOW_RATING="$cutoff" python -m src.baseline
+done
+```
+
+Compare low-rating counts, precision, recall and F1 across runs. Each run
+relabels both cohorts and retrains the models with the same data split.
+This tests how conclusions depend on the definition of a low rating.
+The model's probability threshold stays fixed.
+
+Run `LOW_RATING=4.7 python -m src.eda` to regenerate figures and the JSON
+summary at the same cutoff. This overwrites the previous EDA outputs.
+The Markdown reports describe the original 4.5 run.
 
 ## Data attribution
 
