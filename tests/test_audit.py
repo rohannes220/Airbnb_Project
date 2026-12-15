@@ -45,3 +45,11 @@ def test_validation_flags_wrong_counts_orphans_and_invalid_dates(monkeypatch):
             "reviews → listings many-to-one join: 1 unmatched rows",
             "review IDs must be positive and dates must be valid ISO dates: 1 violations",
         ]
+
+
+def test_loader_creates_missing_database_directory(tmp_path, monkeypatch):
+    database = tmp_path / "derived" / "airbnb.db"
+    monkeypatch.setattr(load, "DB_PATH", database)
+    monkeypatch.setattr(load, "read_csv", lambda filename: [])
+    load.load_data()
+    assert database.is_file()
