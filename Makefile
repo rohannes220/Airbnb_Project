@@ -7,6 +7,9 @@
 #   make manifest   (re)write MANIFEST.sha256 from the files currently in data/raw/
 #   make counts     print actual row counts for the downloaded files
 #   make audit      verify snapshots, rebuild SQLite and audit data
+#   make results    compute metrics and figures into results/ and reports/figures/
+#   make report     render reports/final_report.md and build reports/final_report.pdf
+#   make all        data, audit, tests, EDA, results and report from scratch
 #
 # Snapshots (Inside Airbnb, Boston):
 #   build = 2026-06-15  (develop the analysis)
@@ -43,10 +46,10 @@ RELEASE_BASE_URL ?= https://github.com/$(RELEASE_REPO)/releases/download/$(RELEA
 SHA256 := $(shell command -v sha256sum >/dev/null 2>&1 && echo sha256sum || echo "shasum -a 256")
 CURL   := curl --fail --location --silent --show-error --retry 3 --connect-timeout 20
 
-.PHONY: help check-python install data fetch verify manifest counts audit clean-data
+.PHONY: help check-python install data fetch verify manifest counts audit test eda results report all clean-data
 
 help:
-	@sed -n '3,9p' Makefile | sed 's/^# //'
+	@sed -n '3,12p' Makefile | sed 's/^# //'
 
 check-python:
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info[:2] == (3, 13) else "ERROR: Python 3.13.x is required; found " + sys.version.split()[0])'
@@ -117,6 +120,23 @@ audit: verify
 	$(PYTHON) -m src.load
 	$(PYTHON) -m src.validate
 	$(PYTHON) -m src.quality
+
+test:
+	$(PYTHON) -m pytest -q
+
+eda: verify
+	LOW_RATING=4.5 $(PYTHON) -m src.eda > /dev/null
+
+results: verify
+	LOW_RATING=4.5 OPENBLAS_NUM_THREADS=1 $(PYTHON) -m src.results
+
+report: results/metrics.json reports/eda_summary.json reports/final_report.template.md
+	$(PYTHON) -m src.report
+
+results/metrics.json:
+	$(MAKE) results
+
+all: data audit test eda results report
 
 clean-data:
 	rm -rf $(addprefix $(RAW_DIR)/,$(SNAPSHOTS)) $(RAW_DIR)/*/*.part

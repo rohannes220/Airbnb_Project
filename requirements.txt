@@ -7,4 +7,6 @@ duckdb==2.0.0
 matplotlib==3.11.2
 jupyterlab==4.6.6
 pytest==9.2.0
-scikit-learn>=1.6.1,<2
+scikit-learn==1.10.0
+pypandoc_binary==1.17
+typst==0.15.2

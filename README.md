@@ -96,6 +96,13 @@ price imputation and a missing-price indicator. The positive class is an
 overall rating strictly below 4.5 out of 5 by default. See the [preliminary report](reports/baseline.md)
 for cohort exclusions, the missingness argument, and evaluation results.
 
+### Final report
+
+`make report` writes `results/metrics.json` and figures 13–14 (via `make results`), then
+fills `reports/final_report.template.md` with those numbers to produce
+`reports/final_report.md` and `reports/final_report.pdf`. Edit the template, never the
+generated Markdown. `make all` runs data, audit, tests, EDA, results and report in order.
+
 ### Rating sensitivity analysis
 
 Set `LOW_RATING` for each run to change which listings count as low.
