@@ -7,6 +7,7 @@
 #   make manifest   (re)write MANIFEST.sha256 from the files currently in data/raw/
 #   make counts     print actual row counts for the downloaded files
 #   make audit      verify snapshots, rebuild SQLite and audit data
+#   make website    draw the website figure from reports/eda_summary.json
 #
 # Snapshots (Inside Airbnb, Boston):
 #   build = 2026-06-15  (develop the analysis)
@@ -43,10 +44,10 @@ RELEASE_BASE_URL ?= https://github.com/$(RELEASE_REPO)/releases/download/$(RELEA
 SHA256 := $(shell command -v sha256sum >/dev/null 2>&1 && echo sha256sum || echo "shasum -a 256")
 CURL   := curl --fail --location --silent --show-error --retry 3 --connect-timeout 20
 
-.PHONY: help check-python install data fetch verify manifest counts audit clean-data
+.PHONY: help check-python install data fetch verify manifest counts audit clean-data website
 
 help:
-	@sed -n '3,9p' Makefile | sed 's/^# //'
+	@sed -n '3,10p' Makefile | sed 's/^# //'
 
 check-python:
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info[:2] == (3, 13) else "ERROR: Python 3.13.x is required; found " + sys.version.split()[0])'
@@ -120,3 +121,6 @@ audit: verify
 
 clean-data:
 	rm -rf $(addprefix $(RAW_DIR)/,$(SNAPSHOTS)) $(RAW_DIR)/*/*.part
+
+website: reports/eda_summary.json
+	$(PYTHON) -m src.website
