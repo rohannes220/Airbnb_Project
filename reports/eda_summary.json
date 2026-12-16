@@ -1,4 +1,5 @@
 {
+  "low_rating_threshold": 4.5,
   "listings": 4378,
   "rated_listings": 3477,
   "unrated_listings": 901,
@@ -100,12 +101,12 @@
       "high_pct": 0.00558659217877095
     },
     {
-      "word": "ventana",
+      "word": "limpias",
       "low_pct": 0.023148148148148147,
       "high_pct": 0.00558659217877095
     },
     {
-      "word": "limpias",
+      "word": "ventana",
       "low_pct": 0.023148148148148147,
       "high_pct": 0.00558659217877095
     },
@@ -477,11 +478,11 @@
     },
     {
       "low_listings": 8,
-      "rated_listings": 11
+      "rated_listings": 13
     },
     {
       "low_listings": 8,
-      "rated_listings": 13
+      "rated_listings": 11
     },
     {
       "low_listings": 7,
