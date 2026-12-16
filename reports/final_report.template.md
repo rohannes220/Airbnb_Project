@@ -240,7 +240,6 @@ the June cross-validation, September comparison and loader fix
 [#1](https://github.com/rohannes220/Airbnb_Project/pull/1)–[#3](https://github.com/rohannes220/Airbnb_Project/pull/3),
 [#7](https://github.com/rohannes220/Airbnb_Project/pull/7) and
 [#10](https://github.com/rohannes220/Airbnb_Project/pull/10).
-**[TODO Smith: confirm this paragraph and add anything missing.]**
 
 **Hritvik (Git lead).** Added the precision, F1 and confusion-matrix evaluation
 ([#11](https://github.com/rohannes220/Airbnb_Project/pull/11)) and the project website
@@ -249,7 +248,6 @@ the June cross-validation, September comparison and loader fix
 [#5](https://github.com/rohannes220/Airbnb_Project/pull/5)), the baseline
 ([#9](https://github.com/rohannes220/Airbnb_Project/pull/9)) and the cutoff change
 ([#12](https://github.com/rohannes220/Airbnb_Project/pull/12)).
-**[TODO Hritvik: confirm this paragraph and add anything missing.]**
 
 **AI use.** Rohan used Claude Code (Claude Opus 5.5) to review and test
 [#14](https://github.com/rohannes220/Airbnb_Project/pull/14), to write the results pipeline
@@ -257,9 +255,8 @@ the June cross-validation, September comparison and loader fix
 draft this report. Outputs were checked by running the test suite, rerunning the September
 evaluation under two scikit-learn versions, and confirming that every number in the report is
 filled from `results/metrics.json` or `reports/eda_summary.json` rather than typed by hand.
-Rohan also used AI assistance to help write the SQL schema and loading code
+Rohan also used Claude to help write the SQL schema and loading code
 ([#7](https://github.com/rohannes220/Airbnb_Project/pull/7)) and the plotting code for the
 exploratory analysis ([#10](https://github.com/rohannes220/Airbnb_Project/pull/10)). The SQL is
 checked by `make audit`, which validates keys, row counts and joins, and every EDA figure and number
 is regenerated from the raw data by `src/eda.py`. GitHub Copilot reviewed [#8](https://github.com/rohannes220/Airbnb_Project/pull/8).
-**[TODO Smith and Hritvik: add the AI tools you used, what for, and how you checked the output.]**
