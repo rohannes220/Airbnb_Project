@@ -257,5 +257,9 @@ the June cross-validation, September comparison and loader fix
 draft this report. Outputs were checked by running the test suite, rerunning the September
 evaluation under two scikit-learn versions, and confirming that every number in the report is
 filled from `results/metrics.json` or `reports/eda_summary.json` rather than typed by hand.
-GitHub Copilot reviewed [#8](https://github.com/rohannes220/Airbnb_Project/pull/8).
+Rohan also used AI assistance to help write the SQL schema and loading code
+([#7](https://github.com/rohannes220/Airbnb_Project/pull/7)) and the plotting code for the
+exploratory analysis ([#10](https://github.com/rohannes220/Airbnb_Project/pull/10)). The SQL is
+checked by `make audit`, which validates keys, row counts and joins, and every EDA figure and number
+is regenerated from the raw data by `src/eda.py`. GitHub Copilot reviewed [#8](https://github.com/rohannes220/Airbnb_Project/pull/8).
 **[TODO Smith and Hritvik: add the AI tools you used, what for, and how you checked the output.]**
