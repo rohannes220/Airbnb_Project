@@ -29,6 +29,7 @@ def parse_number(value, number_type):
 
 
 def load_data():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(DB_PATH)) as connection:
         connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
         with connection:

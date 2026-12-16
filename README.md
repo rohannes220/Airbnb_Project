@@ -64,6 +64,27 @@ After `make data`, run `make audit` to verify the frozen files, reload the June 
 into `data/derived/airbnb.db`, validate the SQLite tables, and print quality counts for the
 June and September listings and reviews. Run `python -m pytest` for the audit regression tests.
 
+### Build model validation (June 2026)
+
+After `make audit`, run this command from the repository root to estimate
+performance on unseen listings using only June data. It requires the default
+low-rating cutoff of 4.5 and never loads September data.
+
+```bash
+python -m src.build_validation
+```
+
+The script uses stratified five-fold cross-validation with a fixed seed (5110).
+It keeps each listing's reviews together and preserves approximately the same
+share of low-rated listings in each fold. In each round, the pipeline learns
+the TF-IDF vocabulary and weights, price imputation and scaling (when used),
+and model parameters from four folds. It scores the remaining fold, so each
+listing is evaluated exactly once per model.
+
+The command prints the mean scores across folds for the majority baseline,
+review text, and review text plus price. Use these June scores as the benchmark
+for the separate September evaluation below.
+
 ### Review rating baseline
 
 With the frozen snapshots in place, run `make verify` and then
