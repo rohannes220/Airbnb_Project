@@ -133,7 +133,7 @@ results: verify
 report: results/metrics.json reports/eda_summary.json reports/final_report.template.md
 	$(PYTHON) -m src.report
 
-results/metrics.json:
+results/metrics.json: src/results.py src/baseline.py src/config.py
 	$(MAKE) results
 
 all: data audit test eda results report
