@@ -269,6 +269,6 @@ for accuracy and consistency with the data.
 Hritvik used Claude Code (Claude Opus 5.5) for guidance on GitHub Workflows, to help write the 
 output in ([#11](https://github.com/rohannes220/Airbnb_Project/pull/11)) and the website page and 
 the figure script in ([#13](https://github.com/rohannes220/Airbnb_Project/pull/13)), to help review 
-([#9](https://github.com/rohannes220/Airbnb_Project/pull/9)) and ([#12](https://github.com/rohannes220/Airbnb_Project/pull/12)) and to draft the presentation. Hritvik checkeed the output by running the code and confirming
+([#9](https://github.com/rohannes220/Airbnb_Project/pull/9)) and ([#12](https://github.com/rohannes220/Airbnb_Project/pull/12)) and to draft the presentation. Hritvik checked the output by running the code and confirming
 that the confusion matrix added up to the 253 listings, comparing every reported number against the
 pipeline's printed results, and recomputing figures from the raw data.
