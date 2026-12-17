@@ -9,6 +9,7 @@
 #   make audit      verify snapshots, rebuild SQLite and audit data
 #   make results    compute metrics and figures into results/ and reports/figures/
 #   make report     render reports/final_report.md and build reports/final_report.pdf
+#   make website    draw the website figure from reports/eda_summary.json
 #   make all        data, audit, tests, EDA, results and report from scratch
 #
 # Snapshots (Inside Airbnb, Boston):
@@ -46,10 +47,10 @@ RELEASE_BASE_URL ?= https://github.com/$(RELEASE_REPO)/releases/download/$(RELEA
 SHA256 := $(shell command -v sha256sum >/dev/null 2>&1 && echo sha256sum || echo "shasum -a 256")
 CURL   := curl --fail --location --silent --show-error --retry 3 --connect-timeout 20
 
-.PHONY: help check-python install data fetch verify manifest counts audit test eda results report all clean-data
+.PHONY: help check-python install data fetch verify manifest counts audit test eda results report website all clean-data
 
 help:
-	@sed -n '3,12p' Makefile | sed 's/^# //'
+	@sed -n '3,13p' Makefile | sed 's/^# //'
 
 check-python:
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info[:2] == (3, 13) else "ERROR: Python 3.13.x is required; found " + sys.version.split()[0])'
@@ -140,3 +141,6 @@ all: data audit test eda results report
 
 clean-data:
 	rm -rf $(addprefix $(RAW_DIR)/,$(SNAPSHOTS)) $(RAW_DIR)/*/*.part
+
+website: reports/eda_summary.json
+	$(PYTHON) -m src.website
