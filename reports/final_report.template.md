@@ -260,3 +260,8 @@ Rohan also used Claude to help write the SQL schema and loading code
 exploratory analysis ([#10](https://github.com/rohannes220/Airbnb_Project/pull/10)). The SQL is
 checked by `make audit`, which validates keys, row counts and joins, and every EDA figure and number
 is regenerated from the raw data by `src/eda.py`. GitHub Copilot reviewed [#8](https://github.com/rohannes220/Airbnb_Project/pull/8).
+
+Smith used OpenAI Codex to help with Python syntax and to write unit tests for the
+SQLite loader and data audit, the configurable low-rating threshold, and stratified
+five-fold cross-validation. Smith manually ran each step of the pipeline and checked the outputs
+for accuracy and consistency with the data.
