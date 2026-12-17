@@ -1,0 +1,403 @@
+{
+  "run": {
+    "commit": "ff5e03de7be99dfb15805e80f7da487ba7921ff0",
+    "locked_model_commit": "aa08bd095098cb4463d25770574b6e2f371b3e73",
+    "scikit_learn": "1.10.0",
+    "seed": 5110,
+    "bootstrap_reps": 2000,
+    "low_rating_cutoff": 4.5
+  },
+  "cohorts": {
+    "build": {
+      "candidate_listings": 4378,
+      "missing_or_invalid_rating": 901,
+      "rated_without_usable_text": 6,
+      "listings": 3471,
+      "low_ratings": 430,
+      "price_missing": 396,
+      "low_ratings_with_missing_price": 61
+    },
+    "test": {
+      "candidate_listings": 408,
+      "missing_or_invalid_rating": 132,
+      "rated_without_usable_text": 23,
+      "listings": 253,
+      "low_ratings": 36,
+      "price_missing": 16,
+      "low_ratings_with_missing_price": 1
+    }
+  },
+  "price_median": 275.94,
+  "hosts": {
+    "build_eligible": 1237
+  },
+  "june_cv": {
+    "majority": {
+      "average_precision": 0.12388364812472788,
+      "balanced_accuracy": 0.5,
+      "low_rating_recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "fold_sd": {
+        "average_precision": 7.97387042336052e-05,
+        "balanced_accuracy": 0.0,
+        "low_rating_recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0
+      }
+    },
+    "review_count": {
+      "average_precision": 0.18088457831333823,
+      "balanced_accuracy": 0.620453298442578,
+      "low_rating_recall": 0.6325581395348837,
+      "precision": 0.18627474415186773,
+      "f1": 0.28765159103314797,
+      "fold_sd": {
+        "average_precision": 0.014244250769997665,
+        "balanced_accuracy": 0.02038161468917996,
+        "low_rating_recall": 0.036401106610461684,
+        "precision": 0.012284187307300909,
+        "f1": 0.01708796604308807
+      }
+    },
+    "text": {
+      "average_precision": 0.7157894612436827,
+      "balanced_accuracy": 0.8541881216674405,
+      "low_rating_recall": 0.8116279069767443,
+      "precision": 0.5277108611688208,
+      "f1": 0.639144325556279,
+      "fold_sd": {
+        "average_precision": 0.05849105939408122,
+        "balanced_accuracy": 0.03174594090896343,
+        "low_rating_recall": 0.0554006011607981,
+        "precision": 0.04455946367770092,
+        "f1": 0.046851610151058515
+      }
+    },
+    "text_price": {
+      "average_precision": 0.7097631685481895,
+      "balanced_accuracy": 0.8483741681790683,
+      "low_rating_recall": 0.8,
+      "precision": 0.5250501572204326,
+      "f1": 0.6332122989146665,
+      "fold_sd": {
+        "average_precision": 0.03894459530247664,
+        "balanced_accuracy": 0.026196288309739017,
+        "low_rating_recall": 0.04680142278487932,
+        "precision": 0.0461520606480267,
+        "f1": 0.042703102020186214
+      }
+    }
+  },
+  "june_cv_host_grouped": {
+    "majority": {
+      "average_precision": 0.12352351345814454,
+      "balanced_accuracy": 0.5,
+      "low_rating_recall": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "fold_sd": {
+        "average_precision": 0.012774348456192554,
+        "balanced_accuracy": 0.0,
+        "low_rating_recall": 0.0,
+        "precision": 0.0,
+        "f1": 0.0
+      }
+    },
+    "text": {
+      "average_precision": 0.6860447576592776,
+      "balanced_accuracy": 0.840623754611953,
+      "low_rating_recall": 0.7874074074074073,
+      "precision": 0.5152498078880928,
+      "f1": 0.6208861929597278,
+      "fold_sd": {
+        "average_precision": 0.14302189126739578,
+        "balanced_accuracy": 0.056064947377347366,
+        "low_rating_recall": 0.09251814136417508,
+        "precision": 0.10914023629784224,
+        "f1": 0.10540359087466258
+      }
+    }
+  },
+  "september": {
+    "majority": {
+      "average_precision": 0.1422924901185771,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "low_rating_recall": 0.0,
+      "f1": 0.0,
+      "confusion_matrix": {
+        "true_positive": 0,
+        "false_negative": 36,
+        "false_positive": 0,
+        "true_negative": 217
+      }
+    },
+    "text": {
+      "average_precision": 0.8436165083143053,
+      "balanced_accuracy": 0.838389656938044,
+      "precision": 0.43661971830985913,
+      "low_rating_recall": 0.8611111111111112,
+      "f1": 0.5794392523364486,
+      "confusion_matrix": {
+        "true_positive": 31,
+        "false_negative": 5,
+        "false_positive": 40,
+        "true_negative": 177
+      }
+    },
+    "text_price": {
+      "average_precision": 0.8306503362734295,
+      "balanced_accuracy": 0.8591909882232462,
+      "precision": 0.463768115942029,
+      "low_rating_recall": 0.8888888888888888,
+      "f1": 0.6095238095238096,
+      "confusion_matrix": {
+        "true_positive": 32,
+        "false_negative": 4,
+        "false_positive": 37,
+        "true_negative": 180
+      }
+    }
+  },
+  "september_intervals": {
+    "text_ap": [
+      0.7326110097490466,
+      0.9265727367383566
+    ],
+    "text_recall": [
+      0.7352941176470589,
+      0.96875
+    ],
+    "text_precision": [
+      0.3188405797101449,
+      0.5600151515151515
+    ],
+    "price_minus_text_ap": [
+      -0.037076365513525056,
+      0.0056589487499191645
+    ]
+  },
+  "september_errors_by_reviews": {
+    "1-4": {
+      "listings": 111,
+      "low_rated": 15,
+      "flags": 38,
+      "false_alarms": 24,
+      "missed": 1
+    },
+    "5-19": {
+      "listings": 97,
+      "low_rated": 19,
+      "flags": 29,
+      "false_alarms": 13,
+      "missed": 3
+    },
+    "20+": {
+      "listings": 45,
+      "low_rated": 2,
+      "flags": 4,
+      "false_alarms": 3,
+      "missed": 1
+    }
+  },
+  "top_terms": {
+    "low": [
+      {
+        "term": "not",
+        "coefficient": 3.22251170886602
+      },
+      {
+        "term": "dirty",
+        "coefficient": 2.760364058607014
+      },
+      {
+        "term": "but",
+        "coefficient": 2.078818047075735
+      },
+      {
+        "term": "room",
+        "coefficient": 1.9905894122348822
+      },
+      {
+        "term": "bad",
+        "coefficient": 1.7949405696660767
+      },
+      {
+        "term": "told",
+        "coefficient": 1.7428768158268069
+      },
+      {
+        "term": "bathroom",
+        "coefficient": 1.5043462025068617
+      },
+      {
+        "term": "tenants",
+        "coefficient": 1.4438960625167587
+      },
+      {
+        "term": "said",
+        "coefficient": 1.4282370990194542
+      },
+      {
+        "term": "hermina",
+        "coefficient": 1.4274308082366716
+      },
+      {
+        "term": "ok",
+        "coefficient": 1.4113095376921125
+      },
+      {
+        "term": "refund",
+        "coefficient": 1.4048184818486944
+      },
+      {
+        "term": "stained",
+        "coefficient": 1.3978229842482879
+      },
+      {
+        "term": "which",
+        "coefficient": 1.3535024045586823
+      },
+      {
+        "term": "bed",
+        "coefficient": 1.3534796450757625
+      }
+    ],
+    "high": [
+      {
+        "term": "perfect",
+        "coefficient": -2.252029510340702
+      },
+      {
+        "term": "helpful",
+        "coefficient": -2.231399817362862
+      },
+      {
+        "term": "home",
+        "coefficient": -2.1607409465254768
+      },
+      {
+        "term": "thank",
+        "coefficient": -2.0496056899074184
+      },
+      {
+        "term": "always",
+        "coefficient": -1.9893487935697725
+      },
+      {
+        "term": "spacious",
+        "coefficient": -1.9502050389716925
+      },
+      {
+        "term": "highly",
+        "coefficient": -1.8650157370532705
+      },
+      {
+        "term": "excellent",
+        "coefficient": -1.825877246965659
+      },
+      {
+        "term": "spotless",
+        "coefficient": -1.8031945694341842
+      },
+      {
+        "term": "recommend",
+        "coefficient": -1.8023554301871674
+      },
+      {
+        "term": "beautiful",
+        "coefficient": -1.7753861470969978
+      },
+      {
+        "term": "definitely",
+        "coefficient": -1.7661646246739764
+      },
+      {
+        "term": "peaceful",
+        "coefficient": -1.7513187553990053
+      },
+      {
+        "term": "accommodating",
+        "coefficient": -1.7476039981090896
+      },
+      {
+        "term": "enjoyed",
+        "coefficient": -1.691414379778031
+      }
+    ],
+    "vocabulary": 30000
+  },
+  "audit": {
+    "build": {
+      "Blank price": 685,
+      "Blank review_scores_rating": 901,
+      "Blank room_type": 0,
+      "Blank neighbourhood_cleansed": 0,
+      "Sentinel price": 0,
+      "Sentinel review_scores_rating": 0,
+      "Sentinel room_type": 0,
+      "Sentinel neighbourhood_cleansed": 0,
+      "Review comments with Unicode replacement character": 0,
+      "Review comments with possible mojibake": 0,
+      "Review comments with HTML line break": 31158,
+      "Nonblank price outside dollar format": 0,
+      "Nonblank price parsed as NULL": 0,
+      "Prices with commas": 154,
+      "Negative or nonfinite parsed price": 0,
+      "Zero parsed price": 0,
+      "Price parse failures": 0,
+      "Reviews with missing listing": 493,
+      "Reviews dated after snapshot": 126,
+      "Reviews dated after snapshot with a matching listing": 81,
+      "Blank review comments": 0,
+      "Sentinel-like review comments": 160,
+      "Listing rows": 4378,
+      "Distinct listing IDs": 4378,
+      "Extra listing rows sharing an ID": 0,
+      "Distinct host IDs": 1406,
+      "Review rows": 252910,
+      "Review comments containing non-ASCII text": 57923,
+      "Distinct review IDs": 252910,
+      "Extra review rows sharing an ID": 0,
+      "Review IDs repeated": 0,
+      "Repeated review IDs tied to multiple listings": 0,
+      "Listings with rating and usable review text": 3475
+    },
+    "test": {
+      "Blank price": 882,
+      "Blank review_scores_rating": 789,
+      "Blank room_type": 0,
+      "Blank neighbourhood_cleansed": 0,
+      "Sentinel price": 0,
+      "Sentinel review_scores_rating": 0,
+      "Sentinel room_type": 0,
+      "Sentinel neighbourhood_cleansed": 0,
+      "Review comments with Unicode replacement character": 0,
+      "Review comments with possible mojibake": 0,
+      "Review comments with HTML line break": 33310,
+      "Nonblank price outside dollar format": 0,
+      "Nonblank price parsed as NULL": 0,
+      "Prices with commas": 88,
+      "Negative or nonfinite parsed price": 0,
+      "Zero parsed price": 0,
+      "Price parse failures": 0,
+      "Reviews with missing listing": 0,
+      "Reviews dated after snapshot": 0,
+      "Reviews dated after snapshot with a matching listing": 0,
+      "Blank review comments": 0,
+      "Sentinel-like review comments": 176,
+      "Listing rows": 4368,
+      "Distinct listing IDs": 4368,
+      "Extra listing rows sharing an ID": 0,
+      "Distinct host IDs": 1395,
+      "Review rows": 267731,
+      "Review comments containing non-ASCII text": 62131,
+      "Distinct review IDs": 266845,
+      "Extra review rows sharing an ID": 886,
+      "Review IDs repeated": 300,
+      "Repeated review IDs tied to multiple listings": 300,
+      "Listings with rating and usable review text": 3577
+    }
+  }
+}
